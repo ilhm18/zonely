@@ -1,0 +1,10 @@
+{
+  "name": "Zonely — Berbagi Lokasi Real-Time Privat",
+  "description": "Zonely — Aplikasi web berbagi lokasi real-time privat untuk keluarga dan teman tanpa login menggunakan @username dan tautan sekali klik.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
