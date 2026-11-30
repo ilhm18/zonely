@@ -1009,7 +1009,14 @@ export default function ProfilePanel({
                 </div>
                 <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
                   Berbagi Lokasi Real-Time Privat · created by{' '}
-                  <span className="font-semibold text-slate-700 dark:text-slate-200">@ilhamm.18</span>
+                  <a
+                    href="https://instagram.com/ilhamm.18"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline transition-colors"
+                  >
+                    @ilhamm.18
+                  </a>
                 </div>
               </div>
             </div>

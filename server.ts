@@ -848,7 +848,21 @@ async function startServer() {
   });
 
   // WebSocket Server for Real-Time Friend-Only Location, Requests & Private Chat
-  const wss = new WebSocketServer({ server, path: '/ws' });
+  // Uses noServer mode so non-/ws upgrade requests (e.g. Vite HMR) are never aborted.
+  const wss = new WebSocketServer({ noServer: true });
+
+  server.on('upgrade', (request, socket, head) => {
+    try {
+      const pathname = new URL(request.url || '/', 'http://localhost').pathname;
+      if (pathname === '/ws') {
+        wss.handleUpgrade(request, socket, head, (ws) => {
+          wss.emit('connection', ws, request);
+        });
+      }
+    } catch {
+      // Ignore malformed upgrade URLs
+    }
+  });
 
   wss.on('connection', (ws: WebSocket) => {
     socketAlive.set(ws, true);
@@ -1553,7 +1567,10 @@ async function startServer() {
 
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: process.env.DISABLE_HMR === 'true' ? false : { server, path: '/__vite_hmr' },
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);

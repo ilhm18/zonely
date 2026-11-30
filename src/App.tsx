@@ -2253,7 +2253,7 @@ export default function App() {
                       setOnboardingUsernameDraft(normalizeUsername(e.target.value));
                       setProfileError(null);
                     }}
-                    placeholder="Buat username unik (1 user per username)"
+                    placeholder="Buat username"
                     maxLength={20}
                     className={`w-full h-10 pl-9 pr-3.5 bg-white dark:bg-slate-900 border rounded-xl text-xs sm:text-sm font-mono text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none transition-colors ${
                       onboardingUsernameStatus.state === 'unavailable'
@@ -2365,7 +2365,15 @@ export default function App() {
               </button>
 
               <p className="text-center text-[11px] text-slate-400 dark:text-slate-500 pt-1">
-                created by <span className="font-semibold text-slate-600 dark:text-slate-300">@ilhamm.18</span>
+                created by{' '}
+                <a
+                  href="https://instagram.com/ilhamm.18"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline transition-colors"
+                >
+                  @ilhamm.18
+                </a>
               </p>
             </div>
           </div>
@@ -3933,7 +3941,15 @@ export default function App() {
             <span>Zonely</span>
             <span className="mx-1.5" aria-hidden="true">·</span>
             <span>
-              created by <span className="font-semibold text-slate-600 dark:text-slate-300">@ilhamm.18</span>
+              created by{' '}
+              <a
+                href="https://instagram.com/ilhamm.18"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline transition-colors"
+              >
+                @ilhamm.18
+              </a>
             </span>
           </footer>
         </aside>
